@@ -1,0 +1,133 @@
+# Cypress Project Setup and Configuration - Default Settings
+#
+# This file controls the behavior of the setup workflow.
+# Override any setting via CLI flags or environment variables.
+
+# Project settings
+project:
+  # Path to the target project (default: current working directory)
+  path: "."
+  # Config file name to generate
+  config_filename: "cypress.config"
+
+# Testing type defaults
+testing_type:
+  # Default testing type to configure: "e2e" or "component"
+  default: "e2e"
+
+# E2E testing defaults
+e2e:
+  base_url: ""
+  spec_pattern: "cypress/e2e/**/*.cy.{js,jsx,ts,tsx}"
+  support_file: "cypress/support/e2e.{js,ts}"
+  fixtures_folder: "cypress/fixtures"
+  viewport_width: 1000
+  viewport_height: 660
+  default_command_timeout: 4000
+  page_load_timeout: 60000
+  video: true
+
+# Component testing defaults
+component:
+  spec_pattern: "**/*.cy.{js,jsx,ts,tsx}"
+  support_file: "cypress/support/component.{js,ts}"
+  index_html_file: "cypress/support/component-index.html"
+  viewport_width: 500
+  viewport_height: 500
+  slow_test_threshold: 250
+  dev_server_public_path_route: "/__cypress/src"
+
+# Framework detection settings
+detection:
+  # Supported frameworks for component testing
+  frameworks:
+    - name: "react"
+      package: "react"
+      min_version: "16.0.0"
+      supported_bundlers: ["vite", "webpack"]
+    - name: "vue"
+      package: "vue"
+      min_version: "3.0.0"
+      supported_bundlers: ["vite", "webpack"]
+    - name: "angular"
+      package: "@angular/core"
+      min_version: "13.0.0"
+      supported_bundlers: ["webpack"]
+    - name: "svelte"
+      package: "svelte"
+      min_version: "3.0.0"
+      supported_bundlers: ["vite", "webpack"]
+    - name: "next"
+      package: "next"
+      min_version: "11.0.0"
+      supported_bundlers: ["webpack"]
+    - name: "nuxt"
+      package: "nuxt"
+      min_version: "3.0.0"
+      supported_bundlers: ["webpack"]
+
+  # Bundler detection packages
+  bundlers:
+    - type: "vite"
+      package: "vite"
+      min_version: "2.0.0"
+    - type: "webpack"
+      package: "webpack"
+      min_version: "4.0.0"
+
+# Browser detection settings
+browser:
+  # Known browser families
+  families:
+    - name: "chrome"
+      family: "chromium"
+      channels: ["stable", "beta", "canary"]
+      linux_binaries: ["google-chrome", "google-chrome-stable"]
+      darwin_id: "com.google.Chrome"
+    - name: "firefox"
+      family: "firefox"
+      channels: ["stable", "beta", "nightly"]
+      linux_binaries: ["firefox"]
+      darwin_id: "org.mozilla.firefox"
+      min_version: 135
+    - name: "edge"
+      family: "chromium"
+      channels: ["stable", "beta", "canary"]
+      linux_binaries: ["microsoft-edge", "microsoft-edge-stable"]
+      darwin_id: "com.microsoft.edgemac"
+    - name: "electron"
+      family: "chromium"
+      channels: ["stable"]
+      bundled: true
+
+# Validation settings
+validation:
+  # Config options that must be positive numbers
+  positive_number_keys:
+    - "defaultCommandTimeout"
+    - "execTimeout"
+    - "pageLoadTimeout"
+    - "requestTimeout"
+    - "responseTimeout"
+    - "slowTestThreshold"
+    - "viewportWidth"
+    - "viewportHeight"
+    - "animationDistanceThreshold"
+    - "waitForAnimations"
+    - "numTestsKeptInMemory"
+
+  # Config options that must be strings
+  string_keys:
+    - "baseUrl"
+    - "fileServerFolder"
+    - "fixturesFolder"
+    - "supportFile"
+
+  # Config options that must be booleans
+  boolean_keys:
+    - "video"
+    - "screenshotOnRunFailure"
+    - "chromeWebSecurity"
+    - "watchForFileChanges"
+    - "waitForAnimations"
+    - "trashAssetsBeforeRuns"
